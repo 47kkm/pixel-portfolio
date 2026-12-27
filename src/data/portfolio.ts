@@ -10,8 +10,8 @@ import {
 
 export { profile, techStack, relLink };
 
-export type Category = '서비스' | '프로모션' | '사내 도구' | '개인 프로젝트';
-export const categories: Category[] = ['서비스', '프로모션', '사내 도구', '개인 프로젝트'];
+export type Category = '서비스' | '프로모션' | '사내 도구' | '보안·품질' | '개인 프로젝트';
+export const categories: Category[] = ['서비스', '프로모션', '사내 도구', '보안·품질', '개인 프로젝트'];
 
 export interface Project {
   no: number;
@@ -51,11 +51,12 @@ function parseFrontmatter(raw: string) {
   return { data, body: raw.slice(match[0].length) };
 }
 
-// "2020.10 ~ 2020.11 · 2025.05 ~ 2025.06" → 마지막 구간의 시작 달 202505
+// 최신순 정렬 키. 기존 포트폴리오(projectListMaker.js)와 같은 규칙이다.
+// 기간 중 가장 늦은 달: "2020.10 ~ 2020.11 · 2025.05 ~ 2025.06" → 202506, "진행 중"이면 맨 앞
 function periodKey(period: string) {
-  const last = period.split('·').pop() ?? period;
-  const m = last.match(/(\d{4})\.(\d{2})/);
-  return m ? Number(m[1] + m[2]) : 0;
+  if (period.includes('진행 중')) return Number.MAX_SAFE_INTEGER;
+  const yms = [...period.matchAll(/(\d{4})\.(\d{2})/g)].map((m) => Number(m[1] + m[2]));
+  return yms.length ? Math.max(...yms) : 0;
 }
 
 export const projects: Project[] = Object.entries(files)
@@ -78,7 +79,7 @@ export const projects: Project[] = Object.entries(files)
       sortKey: periodKey(period),
     };
   })
-  .sort((a, b) => b.sortKey - a.sortKey || a.order - b.order);
+  .sort((a, b) => b.sortKey - a.sortKey || b.order - a.order);
 
 export const findProject = (no: number) => projects.find((p) => p.no === no);
 

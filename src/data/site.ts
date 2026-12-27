@@ -6,6 +6,7 @@ export const categoryTone: Record<Category, string> = {
   서비스: 'blue',
   프로모션: 'violet',
   '사내 도구': 'teal',
+  '보안·품질': 'sky',
   '개인 프로젝트': 'slate',
 };
 

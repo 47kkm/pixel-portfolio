@@ -62,6 +62,7 @@ const list = computed(() => (current.value === '전체' ? projects : projects.fi
 .swatch.tone-violet { background: var(--tone-violet-ink); }
 .swatch.tone-teal { background: var(--tone-teal-ink); }
 .swatch.tone-slate { background: var(--tone-slate-ink); }
+.swatch.tone-sky { background: var(--tone-sky-ink); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; padding: 16px 16px 14px; }
 .card:hover h3 { color: var(--accent); }

@@ -28,6 +28,7 @@
   --tone-violet-bg: #ebe6f9; --tone-violet-ink: #6248a8;
   --tone-teal-bg: #dcefec; --tone-teal-ink: #2c6e67;
   --tone-slate-bg: #e3e9f0; --tone-slate-ink: #45607a;
+  --tone-sky-bg: #ddeef7; --tone-sky-ink: #2d6688;
   --px: 'Galmuri11', monospace;
   --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
   --bw: 3px;
@@ -41,7 +42,7 @@
     --sky-1: #121842; --sky-2: #2a3277; --wall: #1e1b37; --wall-2: #23203f;
     --desk-top: #6e5340; --desk: #523d2c; --desk-2: #45331f; --frame: #3a3557; --bezel: #9d97b8; --note: #ddd194;
     --tone-blue-bg: #2b3463; --tone-blue-ink: #b7c4ff; --tone-violet-bg: #372e5f; --tone-violet-ink: #cfc0ff;
-    --tone-teal-bg: #1f4243; --tone-teal-ink: #a3dbd3; --tone-slate-bg: #2b3749; --tone-slate-ink: #b8cadd;
+    --tone-teal-bg: #1f4243; --tone-teal-ink: #a3dbd3; --tone-slate-bg: #2b3749; --tone-slate-ink: #b8cadd; --tone-sky-bg: #1f3a4d; --tone-sky-ink: #a8d4ef;
     color-scheme: dark;
   }
 }
@@ -52,7 +53,7 @@
   --sky-1: #121842; --sky-2: #2a3277; --wall: #1e1b37; --wall-2: #23203f;
     --desk-top: #6e5340; --desk: #523d2c; --desk-2: #45331f; --frame: #3a3557; --bezel: #9d97b8; --note: #ddd194;
   --tone-blue-bg: #2b3463; --tone-blue-ink: #b7c4ff; --tone-violet-bg: #372e5f; --tone-violet-ink: #cfc0ff;
-  --tone-teal-bg: #1f4243; --tone-teal-ink: #a3dbd3; --tone-slate-bg: #2b3749; --tone-slate-ink: #b8cadd;
+  --tone-teal-bg: #1f4243; --tone-teal-ink: #a3dbd3; --tone-slate-bg: #2b3749; --tone-slate-ink: #b8cadd; --tone-sky-bg: #1f3a4d; --tone-sky-ink: #a8d4ef;
   color-scheme: dark;
 }
 
@@ -139,6 +140,7 @@ a.px-card:hover {
 .tag.tone-violet { background: var(--tone-violet-bg); color: var(--tone-violet-ink); }
 .tag.tone-teal { background: var(--tone-teal-bg); color: var(--tone-teal-ink); }
 .tag.tone-slate { background: var(--tone-slate-bg); color: var(--tone-slate-ink); }
+.tag.tone-sky { background: var(--tone-sky-bg); color: var(--tone-sky-ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .chips li { padding: 1px 8px; font-size: 12px; color: var(--ink-2); background: var(--panel-2); }
 
